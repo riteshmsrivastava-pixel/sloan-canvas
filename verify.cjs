@@ -28,7 +28,7 @@ test('application restores legacy plans and resolves all new catalog keys',async
   assert.equal(vm.runInContext('degreeTotals().earned',ctx),0);
   assert.equal(vm.runInContext('degreeTotals().target.total',ctx),171);
   assert.equal(vm.runInContext('Object.values(EXTERNAL_IDX).filter(c=>!byKey(c.key)).length',ctx),0);
-  assert.equal(vm.runInContext('Object.values(EXTERNAL_IDX).filter(c=>c.term!=="SPRING").length',ctx),0);
+  assert.equal(vm.runInContext('Object.values(EXTERNAL_IDX).filter(c=>!["SPRING","IAP"].includes(c.term)).length',ctx),0);
   assert.equal(vm.runInContext("Object.values(SPRING_IDX).filter(c=>c.id==='15.786'&&!c.component).every(c=>c.units===6)",ctx),true);
   assert.equal(vm.runInContext("IAP_IDX['IAP:15.089'].cal.filter(s=>s.dom.includes(5)).map(s=>s.s+'-'+s.e).join(',')",ctx),'690-780,960-1080');
   const modal={classList:{add(){},contains(){return true;}}},box={innerHTML:''};
@@ -106,4 +106,69 @@ test('IAP limit includes lab portions without discarding graduation credit',()=>
   const t=Y.calculate([c('15.389',3,'IAP'),c('15.830',3,'IAP'),c('15.675',6,'IAP'),c('15.960',3,'IAP')]);
   assert.equal(t.byTerm.IAP.planned,15);
   assert.ok(t.warnings.some(w=>w.includes('12-unit limit')));
+});
+
+test('external browsers contain only graduate courses in the requested terms',()=>{
+  const ctx=appContext();
+  assert.equal(vm.runInContext('EXTERNAL.mit.every(c=>c.graduate===true&&!c.id.startsWith("15.")&&["SPRING","IAP"].includes(c.term))',ctx),true);
+  assert.equal(vm.runInContext('EXTERNAL.harvard.every(c=>c.graduate===true&&c.term==="SPRING"&&["HKS","HBS"].includes(c.school))',ctx),true);
+  assert.equal(vm.runInContext('new Set(EXTERNAL.mit.map(c=>c.key)).size===EXTERNAL.mit.length',ctx),true);
+  assert.equal(vm.runInContext('MIT_SPRING_SOURCE.sourcePageCount',ctx),94);
+  assert.equal(vm.runInContext('MIT_SPRING_COURSES.length',ctx),1464);
+  assert.equal(vm.runInContext('MIT_IAP_COURSES.length',ctx),271);
+  assert.equal(vm.runInContext('HARVARD_SPRING_COURSES.length',ctx),140);
+  vm.runInContext('externalFilter.mit.term="IAP";externalFilter.mit.irregular=true;',ctx);
+  assert.equal(vm.runInContext('externalMatches("mit").length',ctx),271);
+  vm.runInContext('externalFilter.mit.term="SPRING";',ctx);
+  assert.equal(vm.runInContext('externalMatches("mit").length',ctx),1464);
+});
+
+test('MIT IAP additions retain graduate credits and do not replace a saved Spring course',()=>{
+  const ctx=appContext();
+  vm.runInContext('state={plan:["SPRING:MIT:9.990"],custom:{},bids:{},status:{}};save=()=>{};render=()=>{};pushIf=()=>{};externalSelected("IAP:MIT:9.990");externalSelected("IAP:MIT:9.901");',ctx);
+  assert.equal(vm.runInContext('state.plan.includes("SPRING:MIT:9.990")&&state.plan.includes("IAP:MIT:9.990")',ctx),true);
+  assert.equal(vm.runInContext('yearRecords().find(c=>c.key==="IAP:MIT:9.901").graduate',ctx),true);
+  assert.equal(vm.runInContext('degreeTotals().records.find(c=>c.key==="IAP:MIT:9.901").credit',ctx),2);
+  assert.equal(vm.runInContext('degreeTotals().earned',ctx),0);
+});
+
+test('MIT January dates respect published bounds and exclude the holiday',()=>{
+  const ctx=appContext();
+  assert.equal(vm.runInContext('byKey("IAP:MIT:9.901").cal.flatMap(x=>x.dom).sort((a,b)=>a-b).join(",")',ctx),'11,12,13,14,15');
+  assert.equal(vm.runInContext('byKey("IAP:MIT:1.254").cal.flatMap(x=>x.dom).sort((a,b)=>a-b).join(",")',ctx),'25,26,27,28,29');
+  assert.equal(vm.runInContext('byKey("IAP:MIT:21G.991").cal.flatMap(x=>x.dom).includes(18)',ctx),false);
+  assert.equal(vm.runInContext('Math.max(...byKey("IAP:MIT:21G.991").cal.flatMap(x=>x.dom))',ctx),27);
+  assert.equal(vm.runInContext('byKey("IAP:MIT:EM.412").cal.length',ctx),0); // a partial, week-specific timetable is not guessed
+});
+
+test('MIT lecture alternatives plot only the chosen option and persist in backups',()=>{
+  const ctx=appContext();
+  vm.runInContext('persistYear=()=>{};pushIf=()=>{};',ctx);
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:21T.502").m.length',ctx),0);
+  vm.runInContext('externalMeetingChoice("SPRING:MIT:21T.502",0,"1");',ctx);
+  assert.equal(vm.runInContext('JSON.stringify(byKey("SPRING:MIT:21T.502").m)',ctx),JSON.stringify([['T',780,900],['Th',780,900]]));
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:21T.502").calendarPartial',ctx),false);
+  vm.runInContext('state=normalizeYearState(JSON.parse(JSON.stringify(state)));',ctx);
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:21T.502").m.length',ctx),2);
+  vm.runInContext('externalMeetingChoice("SPRING:MIT:21T.502",0,"999");',ctx);
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:21T.502").m[0][1]',ctx),780);
+  vm.runInContext('externalMeetingChoice("SPRING:MIT:21T.502",0,"");',ctx);
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:21T.502").m.length',ctx),0);
+});
+
+test('refreshed MIT cross-lists count once, half-term classes use the correct Spring half',()=>{
+  const ctx=appContext();
+  vm.runInContext('state={plan:["SPRING:MIT:6.5410","SPRING:MIT:18.405"],custom:{},bids:{},status:{}};',ctx);
+  assert.equal(vm.runInContext('degreeTotals().records.filter(c=>["6.5410","18.405"].includes(c.id)).reduce((n,c)=>n+c.credit,0)',ctx),12);
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:9.980").half',ctx),'H4');
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:9.981").half',ctx),'H3');
+  assert.equal(vm.runInContext('JSON.stringify(byKey("SPRING:MIT:6.5410").m)',ctx),JSON.stringify([['T',900,990],['Th',900,990]]));
+});
+
+test('removed external offerings stay resolvable without reappearing in browsing',()=>{
+  const ctx=appContext();
+  assert.equal(vm.runInContext('byKey("SPRING:MIT:6.5230").archived',ctx),true);
+  assert.equal(vm.runInContext('EXTERNAL.mit.some(c=>c.key==="SPRING:MIT:6.5230")',ctx),false);
+  assert.equal(vm.runInContext('byKey("SPRING:HKS:DPI681:T").archived',ctx),true);
+  assert.equal(vm.runInContext('EXTERNAL.harvard.some(c=>c.key==="SPRING:HKS:DPI681:T")',ctx),false);
 });

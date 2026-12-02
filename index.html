@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muddy Falls · Your SFMBA Year</title>
 <meta name="description" content="MIT Sloan Fellows course planner for Summer, Fall, IAP and Spring. Track graduate units, core requirements and degree progress.">
-<link rel="stylesheet" href="year.css?v=c8ba35744ec8">
+<link rel="stylesheet" href="year.css?v=aef4adff9e00">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -274,7 +274,8 @@ select.inp{flex:0 0 auto;min-width:0;font-weight:600;color:#6B6157;cursor:pointe
     </div>
     <div class="main">
       <div class="left panel pad">
-        <div class="ph"><h2>IAP Catalog</h2><span class="count"><span id="iapCount">0</span> courses</span></div>
+        <div class="ph"><h2>Sloan IAP catalog</h2><span class="count"><span id="iapCount">0</span> courses</span></div>
+        <div class="year-actions" style="margin-bottom:14px"><button class="btn" onclick="openMitCourses('IAP')">Browse other MIT graduate IAP courses</button></div>
         <div class="seg" id="iapSeg">
           <button data-v="all" class="on" onclick="setIapCat('all')">All</button>
           <button data-v="noexec" onclick="setIapCat('noexec')">Standard</button>
@@ -1390,7 +1391,7 @@ function renderIapPlan(){
         <div class="ptitle">${escH(c.title)}</div>
         ${c.linkedFrom?`<div class="ledger-reason">From your Fall record · ${Y.SPLIT[c.id].FALL} Fall + ${c.units} IAP units</div>`:''}
         ${c.reason?`<div class="ledger-reason">${escH(c.reason)}</div>`:''}
-        <div style="font-size:11px;color:var(--mute);margin-top:2px">🗓 ${c.sched||'Dates not published yet'}</div>
+        <div style="font-size:11px;color:var(--mute);margin-top:2px">🗓 ${escH(c.sched||'Dates not published yet')}</div>${window.externalScheduleControls?.(c)||''}
       </div>
       <span class="time">${c.units?c.units+'u':'arr'}</span>
       <select class="stsel" title="Set your status" onchange="setStatus('${c.key}',this.value)" style="border-color:${STATUS[st].color}66;color:${STATUS[st].color}">${Object.keys(STATUS).map(k=>`<option value="${k}" ${st===k?'selected':''}>${SDOT[k]} ${STATUS[k].label}</option>`).join('')}</select>
@@ -1418,17 +1419,17 @@ function renderIapCal(cs){
       return `<div class="iapcell">${mlk?'<span class="iaphol">MLK - no class</span>':''}${(cell[wi+'-'+di]||[]).join('')}</div>`;
     }).join('')+'</div>';
   });
-  const undated=(cs||[]).filter(c=>!c.cal||!c.cal.length);
-  if(undated.length)html+=`<div class="iapund"><b>Dates not published yet:</b> ${undated.map(c=>c.id+(c.sec||'')).join(', ')}. Confirm current dates with the program or on WebSIS; undated courses are not plotted in the calendar.</div>`;
+  const undated=(cs||[]).filter(c=>!c.cal?.length||c.calendarPartial);
+  if(undated.length)html+=`<div class="iapund"><b>Schedule incomplete:</b> ${undated.map(c=>c.id+(c.sec||'')).join(', ')}. Choose any meeting options in your plan or confirm dates with the department. Only confirmed meetings are plotted.</div>`;
   el.innerHTML=html;
 }
 </script>
 <script src="spring-data.js?v=c199604d3498"></script>
 <script src="year-model.js?v=cd27e9022083"></script>
-<script src="year.js?v=668f8dfef618"></script>
-<script src="mit-spring-data.js?v=8bef7d7655c7"></script>
-<script src="harvard-spring-data.js?v=cdd7da3320c8"></script>
-<script src="crossreg.js?v=9f24c89da948"></script>
+<script src="year.js?v=78c96da99748"></script>
+<script src="mit-spring-data.js?v=f0ed788a782e"></script>
+<script src="harvard-spring-data.js?v=f957a8969f1b"></script>
+<script src="crossreg.js?v=0d2c3459923c"></script>
 <script src="email-auth.js?v=4dda4fdcf623"></script>
 <script>applyPreload();applyCoreSection();computeHv();buildStatic();initYear();initCrossreg();render();setTab('degree');sbInit();</script>
 </body>

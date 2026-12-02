@@ -17,3 +17,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
 .spring-core-sections span{display:block;font-size:13px;margin-top:6px;color:var(--mute)}
 @media(max-width:520px){.spring-core-sections{grid-template-columns:1fr}}
 @media(max-width:850px){.spring-layout>.year-stack{display:contents}.spring-core-panel{grid-row:1}}
+.external-meeting{margin:12px 0;max-width:100%}
+.external-meeting select{width:100%;min-width:0;max-width:100%;white-space:normal}
