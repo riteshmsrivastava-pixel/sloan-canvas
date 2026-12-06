@@ -172,3 +172,35 @@ test('removed external offerings stay resolvable without reappearing in browsing
   assert.equal(vm.runInContext('byKey("SPRING:HKS:DPI681:T").archived',ctx),true);
   assert.equal(vm.runInContext('EXTERNAL.harvard.some(c=>c.key==="SPRING:HKS:DPI681:T")',ctx),false);
 });
+
+test('Harvard modules and quarters appear alongside full-term courses in the calendar',()=>{
+  const ctx=appContext();
+  vm.runInContext('state={plan:[],custom:{},bids:{},status:{}};save=()=>{};render=()=>{};pushIf=()=>{};',ctx);
+  const keys=['SPRING:HKS:API233M:001','SPRING:HKS:DPI643M:001','SPRING:HBS:CEOJourn1146:00','SPRING:HBS:NEG2240:03','SPRING:HBS:BSGP1588:00'];
+  for(const key of keys)vm.runInContext('externalSelected('+JSON.stringify(key)+')',ctx);
+  const html=vm.runInContext('springCalendarHTML(yearRecords().filter(c=>c.term==="SPRING"),new Set())',ctx);
+  for(const key of keys)assert.ok(html.includes('data-key="'+key+'"'),key);
+  assert.equal(vm.runInContext('state.plan.length',ctx),5);
+  assert.ok(html.includes('HKS · Spring 2'));
+  assert.ok(html.includes('HBS · Quarter 4'));
+  assert.ok(html.includes('X Schedule'));
+  assert.ok(html.includes('dates vary by week'));
+  assert.equal(vm.runInContext('JSON.stringify(byKey("SPRING:HBS:CHANGING1305:02").m)',ctx),JSON.stringify([['Th',710,790],['F',710,790],['W',710,790]]));
+});
+
+test('an unannounced HKS recitation does not hide its published lectures',()=>{
+  const ctx=appContext();
+  assert.equal(vm.runInContext('JSON.stringify(byKey("SPRING:HKS:API112:001").m)',ctx),JSON.stringify([['M',540,615],['W',540,615]]));
+  assert.equal(vm.runInContext('byKey("SPRING:HKS:API112:001").calendarPartial',ctx),true);
+  assert.equal(vm.runInContext('byKey("SPRING:HKS:API129:001").m.length',ctx),0);
+  assert.equal(vm.runInContext('byKey("SPRING:HKS:API129:001").calendarPartial',ctx),true);
+});
+
+test('nonoverlapping Harvard modules and quarters do not produce conflicts',()=>{
+  const m=[['M',600,690]];
+  for(const [school,first,last] of [['HKS','Spring 1','Spring 2'],['HBS','Quarter 3','Quarter 4']]){
+    const courses=[c('A',6,'SPRING',{school,period:first,m,half:'F'}),c('B',6,'SPRING',{school,period:last,m,half:'F'})];
+    assert.equal(Y.conflicts(courses).length,0);
+    courses[1].period=first;assert.equal(Y.conflicts(courses).length,1);
+  }
+});

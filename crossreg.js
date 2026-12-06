@@ -1,5 +1,36 @@
 /* Graduate MIT IAP/Spring and Harvard Spring catalogs; saved historical keys remain resolvable. */
 'use strict';
+function harvardCalendarCourse(c){
+  if(!['HKS','HBS'].includes(c.school))return c;
+  const minute=(hour,min,ampm)=>(Number(hour)%12)*60+Number(min)+(ampm==='p'?720:0);
+  const meetings=[];let pending=false;
+  if(c.school==='HKS'){
+    for(const block of c.sourceMeetings||[]){
+      const match=block.times?.match(/^(\d{1,2}):(\d{2})([ap])m\s*-\s*(\d{1,2}):(\d{2})([ap])m$/);
+      const days=[...new Set(block.days||[])].filter(d=>['M','T','W','Th','F'].includes(d));
+      if(!match||!days.length){pending=true;continue;}
+      const start=minute(match[1],match[2],match[3]),end=minute(match[4],match[5],match[6]);
+      if(end<=start){pending=true;continue;}
+      meetings.push(...days.map(day=>[day,start,end]));
+    }
+  }else{
+    const pattern=(c.sched||'').split(' · ').slice(2).join(' · ');
+    for(const part of pattern.split(';')){
+      const match=part.trim().match(/^((?:Th|[MTWF])+)\s+(\d{1,2}):(\d{2})([ap])?-(\d{1,2}):(\d{2})([ap])$/);
+      if(!match){pending=true;continue;}
+      const start=minute(match[2],match[3],match[4]||match[7]),end=minute(match[5],match[6],match[7]);
+      if(end<=start){pending=true;continue;}
+      meetings.push(...match[1].match(/Th|[MTWF]/g).map(day=>[day,start,end]));
+    }
+  }
+  const m=[...new Map(meetings.map(meeting=>[JSON.stringify(meeting),meeting])).values()];
+  const rotating=c.school==='HBS'&&/^[XY] Schedule$/.test(c.scheduleType||'');
+  const dates=[...new Set((c.sourceMeetings||[]).map(b=>b.dateRange).filter(Boolean))];
+  const label=[c.school,c.period,rotating?c.scheduleType:''].filter(Boolean).join(' · ');
+  const calendarNote=rotating?'Published X/Y meeting pattern; individual dates vary. Check the official HBS calendar.':dates.join('; ');
+  return {...c,m,calendarPartial:pending,calendarPattern:rotating,calendarLabel:label,calendarNote,
+    note:(c.note||'').replace(' Check the official dated schedule; Harvard modules do not align with MIT halves.','').replace(' Check the official dated calendar; HBS quarters and X/Y schedules differ from MIT.','')};
+}
 function externalWithMeetings(c){
   if(!c?.meetingOptions?.length)return c;
   const choices=degreeState().meetingChoices?.[c.key]||{};
@@ -37,7 +68,7 @@ function externalMatches(kind){
     (!f.school||c.school===f.school)&&(!f.department||c.department===f.department||c.alsoListedIn?.includes(f.department))&&
     (kind!=='mit'||f.irregular||!(c.irregular||c.notOfferedRegularly)));
 }
-const EXTERNAL={harvard:window.HARVARD_SPRING_COURSES||[],mit:[...(window.MIT_SPRING_COURSES||[]),...(window.MIT_IAP_COURSES||[])]};
+const EXTERNAL={harvard:(window.HARVARD_SPRING_COURSES||[]).map(harvardCalendarCourse),mit:[...(window.MIT_SPRING_COURSES||[]),...(window.MIT_IAP_COURSES||[])]};
 const EXTERNAL_IDX=Object.fromEntries([...(window.MIT_ARCHIVED_COURSES||[]),...(window.HARVARD_ARCHIVED_COURSES||[]),...EXTERNAL.harvard,...EXTERNAL.mit].map(c=>[c.key,c]));
 window.CROSSLIST_GROUPS={};
 for(const c of EXTERNAL.mit){if(c.creditGroup)for(const id of [c.id,...(c.aliases||c.equivalentIds||[])])window.CROSSLIST_GROUPS[id]=c.creditGroup;}
@@ -67,7 +98,7 @@ function renderExternal(kind){
   el.innerHTML=courses.slice(0,f.limit).map(source=>{
     const c=externalWithMeetings(source);
     const added=state.plan.includes(c.key),irregular=c.irregular||c.notOfferedRegularly;
-    return `<article class="spring-course"><div class="spring-top"><div><span class="code">${esc(c.id)}${c.sec?' · '+esc(c.sec):''}</span> <span class="year-pill">${esc(c.school||c.department||'MIT')}</span> ${irregular?'<span class="year-pill amber">Consult department</span>':''}</div><button class="btn ${added?'':'year-primary'}" aria-label="${added?'Remove':'Add'} ${attr(c.key)}" onclick="${added?'remove':'externalSelected'}('${attr(c.key)}')">${added?'Added ✓':'Add'}</button></div><h3>${esc(c.title)}</h3><div class="meta"><span class="year-pill green">${c.units==null?'Units arranged':c.units+' MIT units'}</span><span class="year-pill">G · Graduate</span><span class="year-pill">${c.term==='IAP'?'IAP 2027':'Spring 2027'}</span>${c.nativeCredits!=null?`<span class="year-pill">${c.nativeCredits} Harvard credits</span>`:''}${c.period?`<span class="year-pill">${esc(c.period)}</span>`:''}</div><div class="fac">${esc(c.fac||'Faculty to be confirmed')}</div><div class="source-schedule">${esc(c.sched||'Meeting times to be confirmed')}</div>${window.externalScheduleControls(c)}${c.prerequisites?`<p class="year-muted">Prerequisites: ${esc(c.prerequisites)}</p>`:''}${c.note?`<p class="year-muted">${esc(c.note)}</p>`:''}<div class="year-actions">${classmatesButton(c)}</div><a class="year-source" href="${attr(c.sourceUrl)}" target="_blank" rel="noopener">Official course details</a></article>`;
+    return `<article class="spring-course"><div class="spring-top"><div><span class="code">${esc(c.id)}${c.sec?' · '+esc(c.sec):''}</span> <span class="year-pill">${esc(c.school||c.department||'MIT')}</span> ${irregular?'<span class="year-pill amber">Consult department</span>':''}</div><button class="btn ${added?'':'year-primary'}" aria-label="${added?'Remove':'Add'} ${attr(c.key)}" onclick="${added?'remove':'externalSelected'}('${attr(c.key)}')">${added?'Added ✓':'Add'}</button></div><h3>${esc(c.title)}</h3><div class="meta"><span class="year-pill green">${c.units==null?'Units arranged':c.units+' MIT units'}</span><span class="year-pill">G · Graduate</span><span class="year-pill">${c.term==='IAP'?'IAP 2027':'Spring 2027'}</span>${c.nativeCredits!=null?`<span class="year-pill">${c.nativeCredits} Harvard credits</span>`:''}${c.period?`<span class="year-pill">${esc(c.period)}</span>`:''}</div><div class="fac">${esc(c.fac||'Faculty to be confirmed')}</div><div class="source-schedule">${esc(c.sched||'Meeting times to be confirmed')}</div>${c.calendarNote?`<p class="year-muted">${esc(c.calendarNote)}</p>`:''}${window.externalScheduleControls(c)}${c.prerequisites?`<p class="year-muted">Prerequisites: ${esc(c.prerequisites)}</p>`:''}${c.note?`<p class="year-muted">${esc(c.note)}</p>`:''}<div class="year-actions">${classmatesButton(c)}</div><a class="year-source" href="${attr(c.sourceUrl)}" target="_blank" rel="noopener">Official course details</a></article>`;
   }).join('')||'<div class="year-empty">No graduate courses match these filters for this term.</div>';
   document.getElementById('ext-'+kind+'-more').innerHTML=courses.length>f.limit?`<button class="btn" onclick="externalFilter.${kind}.limit+=60;renderExternal('${kind}')">Show more courses</button><span class="year-muted">Showing ${f.limit} of ${courses.length}</span>`:'';
 }

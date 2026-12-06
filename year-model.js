@@ -59,6 +59,7 @@
     const pairs=[];
     for(let i=0;i<active.length;i++)for(let j=i+1;j<active.length;j++){
       const a=active[i],b=active[j];if(a.term!==b.term)continue;
+      if(a.school&&a.school===b.school&&((a.period==='Spring 1'&&b.period==='Spring 2')||(a.period==='Spring 2'&&b.period==='Spring 1')||(a.period==='Quarter 3'&&b.period==='Quarter 4')||(a.period==='Quarter 4'&&b.period==='Quarter 3')))continue;
       if(a.half!=='F'&&b.half!=='F'&&a.half!==b.half)continue;
       if(a.m.some(([d,s,e])=>b.m.some(([dd,ss,ee])=>d===dd&&s<ee&&ss<e)))pairs.push([a.key,b.key]);
     }
