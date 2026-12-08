@@ -18,9 +18,24 @@ function appContext(){
   const storage=new Map([['sloanCanvas_fall_v1',JSON.stringify({plan:['15.414','IAP:15.960'],bids:{},won:[],custom:{},status:{}})]]);
   const ctx={console,document:{addEventListener:()=>{}},crypto:require('node:crypto').webcrypto,setTimeout,clearTimeout,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},addEventListener:()=>{}};ctx.window=ctx;vm.createContext(ctx);
   vm.runInContext(main,ctx);
-  for(const file of ['spring-data.js','year-model.js','year.js','mit-spring-data.js','harvard-spring-data.js','crossreg.js','email-auth.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+file,'utf8'),ctx,{filename:file});
+  for(const file of ['spring-data.js','year-model.js','year.js','mit-spring-data.js','harvard-spring-data.js','crossreg.js','email-auth.js','iconic-data.js','iconic.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+file,'utf8'),ctx,{filename:file});
   return ctx;
 }
+test('curated graduate profiles resolve to Spring courses, preserve plans and replace HST credit versions',()=>{
+ const ctx=appContext();
+ assert.equal(ctx.ICONIC_COURSES.length,40);
+ assert.equal(vm.runInContext('ICONIC_COURSES.every(p=>byKey(p.key)?.graduate===true&&byKey(p.key)?.term==="SPRING")',ctx),true);
+ assert.ok(ctx.ICONIC_COURSES.every(p=>['category','title','department','faculty','levelUnits','prereqs','registration','details','appeal','projects','fit'].every(k=>p[k])));
+ vm.runInContext('save=()=>{};render=()=>{};pushIf=()=>{};iconicAdd("MAS.552");iconicAdd("MAS.552");',ctx);
+ assert.equal(vm.runInContext('state.plan.filter(k=>k===ICONIC_COURSES.find(p=>p.id==="MAS.552").key).length',ctx),1);
+ assert.equal(vm.runInContext('state.plan.includes("15.414")&&state.plan.includes("IAP:15.960")',ctx),true);
+ vm.runInContext('iconicAdd("HST.936");iconicVariants["HST.936"]=ICONIC_COURSES.find(p=>p.id==="HST.936").variants[2].key;iconicAdd("HST.936");',ctx);
+ assert.equal(vm.runInContext('ICONIC_COURSES.find(p=>p.id==="HST.936").variants.filter(v=>state.plan.includes(v.key)).length',ctx),1);
+ assert.equal(vm.runInContext('iconicCourse(ICONIC_COURSES.find(p=>p.id==="HST.936")).units',ctx),12);
+ assert.equal(vm.runInContext('iconicCourse(ICONIC_COURSES.find(p=>p.id==="4.033")).units',ctx),null);
+ assert.equal(vm.runInContext('iconicFilter.q="DJ";iconicMatches()[0].id',ctx),'CMS.803');
+ assert.equal(vm.runInContext('iconicFilter.q="";iconicFilter.access="Audition";iconicMatches()[0].id',ctx),'21M.517');
+});
 test('application restores legacy plans and resolves all new catalog keys',async()=>{
   const ctx=appContext();
   assert.equal(vm.runInContext('state.plan.length',ctx),2);

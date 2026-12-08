@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muddy Falls · Your SFMBA Year</title>
 <meta name="description" content="MIT Sloan Fellows course planner for Summer, Fall, IAP and Spring. Track graduate units, core requirements and degree progress.">
+<link rel="stylesheet" href="iconic.css?v=646540a401b3">
 <link rel="stylesheet" href="year.css?v=aef4adff9e00">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,6 +256,7 @@ select.inp{flex:0 0 auto;min-width:0;font-weight:600;color:#6B6157;cursor:pointe
     <button id="tab-sloan" onclick="setTab('sloan')">Fall ’26</button>
     <button id="tab-iap" onclick="setTab('iap')">🗓️ IAP · Jan ’27</button>
     <button id="tab-spring" onclick="setTab('spring')">Spring ’27</button>
+    <button id="tab-iconic" onclick="setTab('iconic')">Cool &amp; Iconic</button>
     <button id="tab-harvard" onclick="setTab('harvard')">Harvard · Fall</button>
     <button id="tab-mit" onclick="setTab('mit')">MIT · Fall</button>
     <button id="tab-community" onclick="setTab('community')">👥 Community</button>
@@ -262,6 +264,7 @@ select.inp{flex:0 0 auto;min-width:0;font-weight:600;color:#6B6157;cursor:pointe
 
   <main id="view-degree" class="year-section"></main>
   <section id="view-summer" class="year-section" style="display:none"></section>
+  <section id="view-iconic" class="year-section" style="display:none"></section>
   <section id="view-spring" class="year-section" style="display:none"></section>
 
   <!-- Fall course completion record -->
@@ -1079,7 +1082,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeHelp();});
 let mitHideOff=true, mitBuilt=false, hvMarquee=false;
 function setTab(t){
   window.yearActiveTab=t;
-  ['degree','summer','spring','sloan','iap','harvard','mit','community'].forEach(v=>{
+  ['degree','summer','spring','iconic','sloan','iap','harvard','mit','community'].forEach(v=>{
     document.getElementById('view-'+v).style.display=(v===t)?'':'none';
     document.getElementById('tab-'+v).classList.toggle('on',v===t);
   });
@@ -1426,11 +1429,13 @@ function renderIapCal(cs){
 </script>
 <script src="spring-data.js?v=c199604d3498"></script>
 <script src="year-model.js?v=3396c2979d58"></script>
-<script src="year.js?v=809d792b6ab0"></script>
+<script src="year.js?v=687f19008524"></script>
 <script src="mit-spring-data.js?v=f0ed788a782e"></script>
 <script src="harvard-spring-data.js?v=f957a8969f1b"></script>
 <script src="crossreg.js?v=c747e8337f86"></script>
 <script src="email-auth.js?v=4dda4fdcf623"></script>
-<script>applyPreload();applyCoreSection();computeHv();buildStatic();initYear();initCrossreg();render();setTab('degree');sbInit();</script>
+<script src="iconic-data.js?v=041e1ba28256"></script>
+<script src="iconic.js?v=b308e5e52c1c"></script>
+<script>applyPreload();applyCoreSection();computeHv();buildStatic();initYear();initCrossreg();initIconic();render();setTab('degree');sbInit();</script>
 </body>
 </html>
