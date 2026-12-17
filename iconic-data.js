@@ -1,6 +1,30 @@
 /* Spring 2027 profiles. Each checked date refers to its source review. */
 window.ICONIC_COURSES=[
   {
+    "id": "MAS.S62",
+    "category": "Media Lab & Frontier Tech",
+    "title": "TeleAbsence: Designing the Future of Human Connection Across Time",
+    "department": "Media Arts and Sciences · Tangible Media",
+    "faculty": "Hiroshi Ishii",
+    "units": null,
+    "levelUnits": "Graduate · 3-3-6 (12 advertised units; registrar lists units arranged)",
+    "prereqs": "Instructor permission and prior arrangement required. Studio is limited to about 30–35 students. The Media Lab page says MAS.S60, but the MIT Spring schedule places its Tuesday 1–4 pm meeting under MAS.S62; confirm the subject number with the instructor.",
+    "registration": "Email Hiroshi Ishii (ishii@mit.edu) to ask about SFMBA access, the correct Spring 2027 subject number, permission, and any new sign-up form. Once confirmed, pre-register in WebSIS under that number. The form and deadline lower on the Media Lab page are for Spring 2026, so do not use them for 2027.",
+    "details": "Design tangible and AI or AR experiences that help people recall memories of loved ones, places, and events across time. The studio explores telepresence, grief, interaction design, and storytelling through in-person workshops.",
+    "appeal": "Combine speculative design, physical objects, and AI to rethink how people feel connected to those who are absent.",
+    "projects": "One or two group projects may use sketches, simulations, physical mockups, video, and working prototypes to design experimental TeleAbsence media.",
+    "fit": "Tuesday 1–4 pm in E15-341. Published as graduate credit, but confirm the exact subject number and approved units with Ishii and SFMBA advising before counting it toward your degree.",
+    "access": "Permission",
+    "urls": [
+      "https://student.mit.edu/catalog/mMASa.html#MAS.S62",
+      "https://www.media.mit.edu/courses/mas-teleabsence/"
+    ],
+    "key": "SPRING:MIT:MAS.S62",
+    "variants": [],
+    "checked": "2026-12-17",
+    "keywords": ["TeleAbsence", "Tangible Media", "MAS.S60", "human connection", "Hiroshi Ishii"]
+  },
+  {
     "id": "MAS.712",
     "category": "Media Lab & Frontier Tech",
     "title": "Learning Creative Learning",
@@ -1190,7 +1214,7 @@ window.ICONIC_PENDING=[
   {
     "title": "How to AI (Almost) Anything",
     "category": "Media Lab & Frontier Tech",
-    "history": "The 2025 class used MAS.S60. MIT lists a special subject under that number but has not confirmed this title for Spring 2027.",
+    "history": "The 2025 class used MAS.S60. A Spring 2027 Media Lab TeleAbsence page also labels itself MAS.S60, while MIT lists a different Tuesday/Thursday schedule under that number. How to AI (Almost) Anything has not been confirmed for Spring 2027.",
     "url": "https://www.media.mit.edu/posts/spring-2025-media-arts-and-sciences-course-list/",
     "keywords": [
       "how to AI anything",

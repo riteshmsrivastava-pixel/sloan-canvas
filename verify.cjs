@@ -34,7 +34,7 @@ function appContext(){
 }
 test('curated graduate profiles resolve to Spring courses, preserve plans and replace HST credit versions',()=>{
  const ctx=appContext();
- assert.equal(new Set(ctx.ICONIC_COURSES.map(p=>p.key)).size,50);
+ assert.equal(new Set(ctx.ICONIC_COURSES.map(p=>p.key)).size,51);
  assert.equal(vm.runInContext('ICONIC_COURSES.every(p=>{const c=byKey(p.key);return c?.term==="SPRING"&&(c.graduate===true||c.restrictions==="G")&&c.units===p.units})',ctx),true);
  assert.ok(ctx.ICONIC_COURSES.every(p=>['category','title','department','faculty','levelUnits','prereqs','registration','details','appeal','projects','fit'].every(k=>p[k])));
  vm.runInContext('save=()=>{};render=()=>{};pushIf=()=>{};iconicAdd("MAS.552");iconicAdd("MAS.552");',ctx);
@@ -70,6 +70,16 @@ test('curated aliases use existing Spring registrations, and pending titles cann
  assert.equal(run('degreeTotals().projected'),baseline);
  run('setGraduate("SPRING:MIT:MAS.712",true);setApprovedUnits("SPRING:MIT:4.044",6)');
  assert.equal(run('degreeTotals().projected'),baseline+18);
+});
+test('TeleAbsence uses the registrar Tuesday section and awaits unit approval',()=>{
+ const ctx=appContext(),run=s=>vm.runInContext(s,ctx);
+ assert.equal(run('ICONIC_COURSES.find(p=>p.title.startsWith("TeleAbsence")).key'),'SPRING:MIT:MAS.S62');
+ assert.equal(run('byKey("SPRING:MIT:MAS.S62").units'),null);
+ assert.equal(run('byKey("SPRING:MIT:MAS.S62").m[0][0]'),'T');
+ const before=run('degreeTotals().projected');
+ run('save=()=>{};render=()=>{};pushIf=()=>{};iconicAdd("MAS.S62")');
+ assert.equal(run('state.plan.includes("SPRING:MIT:MAS.S62")'),true);
+ assert.equal(run('degreeTotals().projected'),before);
 });
 test('application restores legacy plans and resolves all new catalog keys',async()=>{
   const ctx=appContext();
