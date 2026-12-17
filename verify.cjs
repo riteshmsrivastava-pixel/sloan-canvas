@@ -23,8 +23,8 @@ function appContext(){
 }
 test('curated graduate profiles resolve to Spring courses, preserve plans and replace HST credit versions',()=>{
  const ctx=appContext();
- assert.equal(ctx.ICONIC_COURSES.length,40);
- assert.equal(vm.runInContext('ICONIC_COURSES.every(p=>byKey(p.key)?.graduate===true&&byKey(p.key)?.term==="SPRING")',ctx),true);
+ assert.equal(new Set(ctx.ICONIC_COURSES.map(p=>p.key)).size,50);
+ assert.equal(vm.runInContext('ICONIC_COURSES.every(p=>{const c=byKey(p.key);return c?.term==="SPRING"&&(c.graduate===true||c.restrictions==="G")&&c.units===p.units})',ctx),true);
  assert.ok(ctx.ICONIC_COURSES.every(p=>['category','title','department','faculty','levelUnits','prereqs','registration','details','appeal','projects','fit'].every(k=>p[k])));
  vm.runInContext('save=()=>{};render=()=>{};pushIf=()=>{};iconicAdd("MAS.552");iconicAdd("MAS.552");',ctx);
  assert.equal(vm.runInContext('state.plan.filter(k=>k===ICONIC_COURSES.find(p=>p.id==="MAS.552").key).length',ctx),1);
@@ -35,6 +35,30 @@ test('curated graduate profiles resolve to Spring courses, preserve plans and re
  assert.equal(vm.runInContext('iconicCourse(ICONIC_COURSES.find(p=>p.id==="4.033")).units',ctx),null);
  assert.equal(vm.runInContext('iconicFilter.q="DJ";iconicMatches()[0].id',ctx),'CMS.803');
  assert.equal(vm.runInContext('iconicFilter.q="";iconicFilter.access="Audition";iconicMatches()[0].id',ctx),'21M.517');
+});
+test('curated aliases use existing Spring registrations, and pending titles cannot add a plan entry',()=>{
+ const ctx=appContext(),run=s=>vm.runInContext(s,ctx);
+ run('save=()=>{};render=()=>{};pushIf=()=>{}');
+ for(const [q,id] of [['Human 2.0','MAS.600'],['MAS.859','16.859'],['Product Design & Development','2.739'],['15.783','2.739'],['Interactive Intelligence','4.044'],['How to Grow Almost Anything','MAS.885']]){
+   assert.equal(run('iconicFilter.q='+JSON.stringify(q)+';iconicMatches()[0]?.id'),id);
+ }
+ for(const p of ctx.ICONIC_PENDING){
+   const before=run('state.plan.length');
+   run('iconicFilter.q='+JSON.stringify(p.title)+';iconicAdd(iconicFilter.q)');
+   assert.equal(run('iconicMatches().length'),0);
+   assert.equal(run('iconicMatches(ICONIC_PENDING).length'),1);
+   assert.equal(run('state.plan.length'),before);
+ }
+ run('iconicAdd("2.739");iconicAdd("2.739")');
+ assert.equal(run('state.plan.filter(k=>byKey(k)?.id==="15.783").length'),1);
+ assert.equal(run('byKey("SPRING:15.783·000").m.length'),2);
+ run('externalSelected("SPRING:MIT:MAS.859");iconicAdd("16.859")');
+ assert.equal(run('state.plan.includes("SPRING:MIT:16.859")'),false);
+ const baseline=run('degreeTotals().projected');
+ run('iconicAdd("MAS.712");iconicAdd("4.044")');
+ assert.equal(run('degreeTotals().projected'),baseline);
+ run('setGraduate("SPRING:MIT:MAS.712",true);setApprovedUnits("SPRING:MIT:4.044",6)');
+ assert.equal(run('degreeTotals().projected'),baseline+18);
 });
 test('application restores legacy plans and resolves all new catalog keys',async()=>{
   const ctx=appContext();

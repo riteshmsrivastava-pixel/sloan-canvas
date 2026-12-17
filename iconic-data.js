@@ -1,5 +1,251 @@
-/* Official Spring 2027 sources checked December 8, 2026; appeal and fit are editorial. */
+/* Spring 2027 profiles. Each checked date refers to its source review. */
 window.ICONIC_COURSES=[
+  {
+    "id": "MAS.712",
+    "category": "Media Lab & Frontier Tech",
+    "title": "Learning Creative Learning",
+    "department": "Media Arts and Sciences",
+    "faculty": "M. Resnick",
+    "units": 12,
+    "levelUnits": "G · 12 units · P/D/F",
+    "prereqs": "Instructor permission required. Graded P/D/F.",
+    "registration": "Ask M. Resnick for permission and pre-register in WebSIS. Confirm whether SFMBA will accept P/D/F credit before marking it approved in My degree.",
+    "details": "Explore how young people learn by making things with peers. Study how play, curiosity and community shape learning environments.",
+    "appeal": "See how design choices can help learners pursue their own ideas.",
+    "projects": "Discuss Scratch and its online community, then explore creative learning through readings and activities.",
+    "fit": "Relevant to education ventures and team learning. Meeting time is pending. New selections start with degree credit unchecked.",
+    "access": "Permission",
+    "urls": [
+      "https://student.mit.edu/catalog/mMASa.html#MAS.712"
+    ],
+    "key": "SPRING:MIT:MAS.712",
+    "variants": [],
+    "checked": "2026-12-17",
+    "reviewCredit": true,
+    "keywords": [
+      "creative education",
+      "Scratch",
+      "Mitchel Resnick"
+    ]
+  },
+  {
+    "id": "MAD.805",
+    "category": "Design & Making",
+    "title": "Designing Creative Ventures",
+    "department": "Making and Design",
+    "faculty": "S. Gronfeldt, G. Picchi",
+    "units": 6,
+    "levelUnits": "G · 6 units · H3",
+    "prereqs": "No formal prerequisite. First half of Spring, ending March 12.",
+    "registration": "Pre-register for MAD.805 in WebSIS and finalize with your advisor.",
+    "details": "Explore how artists and designers build ventures, find audiences and sustain a creative practice.",
+    "appeal": "Connect business decisions to the kind of creative work you want to make.",
+    "projects": "Lectures and labs explore cultural management and venture design. An example question is how to price a creative service for a new market.",
+    "fit": "A compact entrepreneurship elective for students interested in arts, design and creative industries.",
+    "access": "Standard",
+    "urls": [
+      "https://student.mit.edu/catalog/mMADa.html#MAD.805"
+    ],
+    "key": "SPRING:MIT:MAD.805",
+    "variants": [],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "4.044",
+    "category": "Design & Making",
+    "title": "Design Studio: Interaction Intelligence",
+    "department": "Architecture",
+    "faculty": "Consult M. Coelho",
+    "units": null,
+    "levelUnits": "G · Units arranged",
+    "prereqs": "Instructor permission required. Course 4B majors and Design minors have priority.",
+    "registration": "Consult M. Coelho about a place in the studio. Use the graduate number 4.044 in WebSIS and confirm the unit value.",
+    "details": "Design interactive objects and spaces. Work with electronics, code and machine learning to build prototypes that respond to real users.",
+    "appeal": "Watch a model you train change how a physical object behaves.",
+    "projects": "Short interaction exercises lead to a portfolio project. Techniques include collecting data and training a neural network.",
+    "fit": "Useful for product leaders who want to prototype AI interfaces. Allow time for two studio sessions each week. Enter approved units in My degree.",
+    "access": "Permission",
+    "urls": [
+      "https://student.mit.edu/catalog/m4a.html#4.044"
+    ],
+    "key": "SPRING:MIT:4.044",
+    "variants": [],
+    "checked": "2026-12-17",
+    "keywords": [
+      "interactive intelligence",
+      "teaching machines",
+      "machine intelligence",
+      "machine learning",
+      "AI design"
+    ]
+  },
+  {
+    "id": "2.739",
+    "category": "Design & Making",
+    "title": "Product Design and Development",
+    "department": "Mechanical Engineering / Sloan",
+    "faculty": "Kamala Grasso · Chintan Vaishnav",
+    "units": 12,
+    "levelUnits": "G · 12 units",
+    "prereqs": "Complete one of 2.009, 15.761, 15.778 or 15.814, or obtain instructor permission.",
+    "registration": "Sloan students bid for 15.783 in SloanBid. The engineering listing 2.739 covers the same class. Select it only once.",
+    "details": "Work on a team to identify a customer need, compare concepts and prototype a product or service.",
+    "appeal": "Take an idea from a customer conversation to something a team can test.",
+    "projects": "A team project spans concept selection, product architecture and prototyping.",
+    "fit": "The SFMBA operations core 15.778 is one accepted prerequisite. The Spring plan uses the Sloan section and includes the lab.",
+    "access": "Sloan bidding",
+    "urls": [
+      "https://student.mit.edu/catalog/m2b.html#2.739",
+      "https://sloanbid.mit.edu/"
+    ],
+    "key": "SPRING:15.783·000",
+    "variants": [],
+    "checked": "2026-12-17",
+    "also": [
+      "15.783"
+    ],
+    "linkLabel": "SloanBid"
+  },
+  {
+    "id": "4.120",
+    "category": "Design & Making",
+    "title": "Furniture Making Workshop",
+    "department": "Architecture",
+    "faculty": "C. Dewart, J. Osserman",
+    "units": 9,
+    "levelUnits": "G · 9 units",
+    "prereqs": "Instructor permission required. Limited to 12, with priority for graduate Architecture students.",
+    "registration": "Contact C. Dewart or J. Osserman about space before registering for 4.120 in WebSIS.",
+    "details": "Design and build an original piece of furniture, using hand tools and digital fabrication.",
+    "appeal": "Leave the workshop with something functional that you designed yourself.",
+    "projects": "Develop an original design and build the finished piece in the workshop.",
+    "fit": "A hands-on introduction to materials and manufacturing. Plan for shop time beyond class.",
+    "access": "Permission",
+    "urls": [
+      "https://student.mit.edu/catalog/m4a.html#4.120"
+    ],
+    "key": "SPRING:MIT:4.120",
+    "variants": [],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "MAS.836",
+    "category": "Media Lab & Frontier Tech",
+    "title": "Sensor Technologies for Interactive Environments",
+    "department": "Media Arts and Sciences",
+    "faculty": "M. Feldmeier",
+    "units": 12,
+    "levelUnits": "G · 12 units",
+    "prereqs": "Instructor permission required.",
+    "registration": "Ask M. Feldmeier about preparation and permission, then register in WebSIS.",
+    "details": "Explore how sensors translate changes in the physical world into signals an interactive system can use.",
+    "appeal": "Learn how a device senses its surroundings and what happens when a reading is noisy.",
+    "projects": "Lab exercises, written work and a final project cover sensor electronics and signal processing.",
+    "fit": "A technical option for hardware and connected product teams. Expect electronics labs.",
+    "access": "Permission",
+    "urls": [
+      "https://student.mit.edu/catalog/mMASa.html#MAS.836"
+    ],
+    "key": "SPRING:MIT:MAS.836",
+    "variants": [],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "4.117",
+    "category": "Design & Making",
+    "title": "Creative Computation",
+    "department": "Architecture",
+    "faculty": "Instructor to be announced",
+    "units": null,
+    "levelUnits": "G · Units arranged",
+    "prereqs": "Instructor permission required. Enrollment is limited and MArch students have priority.",
+    "registration": "Ask the Architecture department for studio approval and the graduate unit value. Register under 4.117 in WebSIS.",
+    "details": "Use computational models to solve design problems, then compare the digital results with fabricated objects.",
+    "appeal": "Discover where a design that looks right on screen behaves differently in the workshop.",
+    "projects": "Recurring exercises pair computation, such as parametric design, with a physical prototype.",
+    "fit": "Useful for students exploring digital manufacturing. Confirm your approved units in My degree.",
+    "access": "Permission",
+    "urls": [
+      "https://student.mit.edu/catalog/m4a.html#4.117"
+    ],
+    "key": "SPRING:MIT:4.117",
+    "variants": [],
+    "checked": "2026-12-17"
+  },
+  {
+    "id": "MAD.784",
+    "category": "Climate & Health",
+    "title": "D-Lab: Smallholder Agriculture",
+    "department": "Making and Design",
+    "faculty": "E. McDonald, K. Zheng, G. Sixt",
+    "units": 12,
+    "levelUnits": "G · 12 units",
+    "prereqs": "No formal prerequisite. Enrollment is limited to 12.",
+    "registration": "Pre-register for MAD.784 or EC.784 in WebSIS. Confirm participation with D-Lab and select only one graduate listing.",
+    "details": "Work with partner organizations on practical challenges facing small farms, from irrigation to getting produce to market.",
+    "appeal": "Combine regional farm visits with a project for an international partner.",
+    "projects": "Possible projects include cold storage after harvest, irrigation or a new cooperative business model.",
+    "fit": "Good for food systems, operations and supply chains. Optional summer travel may extend beyond graduation.",
+    "access": "Standard",
+    "urls": [
+      "https://student.mit.edu/catalog/mMADa.html#MAD.784"
+    ],
+    "key": "SPRING:MIT:MAD.784",
+    "variants": [],
+    "checked": "2026-12-17",
+    "also": [
+      "EC.784"
+    ]
+  },
+  {
+    "id": "11.474",
+    "category": "Climate & Health",
+    "title": "D-Lab: Water, Sanitation and Hygiene",
+    "department": "Urban Studies and Planning",
+    "faculty": "S. L. Hsu",
+    "units": 12,
+    "levelUnits": "G · 12 units",
+    "prereqs": "No formal prerequisite. Limited to 20.",
+    "registration": "Pre-register for graduate subject 11.474 in WebSIS. The paired MAD.715 and EC.715 listings are undergraduate.",
+    "details": "Study how communities adopt water, sanitation and hygiene solutions. Consider technology, public policy and behavior together.",
+    "appeal": "Work with a mentor on the practical challenges of getting a solution adopted.",
+    "projects": "A term project can develop a training program, policy, technology or marketing approach. Field visits are part of the course.",
+    "fit": "Useful for social ventures and public health. Graduate students complete additional work.",
+    "access": "Standard",
+    "urls": [
+      "https://student.mit.edu/catalog/m11c.html#11.474"
+    ],
+    "key": "SPRING:MIT:11.474",
+    "variants": [],
+    "checked": "2026-12-17",
+    "keywords": [
+      "WASH",
+      "MAD.715",
+      "EC.715"
+    ]
+  },
+  {
+    "id": "4.123",
+    "category": "Design & Making",
+    "title": "Architectural Assemblies",
+    "department": "Architecture",
+    "faculty": "A. Modesitt",
+    "units": 9,
+    "levelUnits": "G · 9 units",
+    "prereqs": "No formal prerequisite.",
+    "registration": "Pre-register for 4.123 in WebSIS and finalize with your advisor.",
+    "details": "Explore how architects assemble buildings and how fabrication techniques from aerospace and automotive manufacturing can inform construction.",
+    "appeal": "See familiar operations and manufacturing problems at the scale of a building.",
+    "projects": "Study prefabricated assemblies and building envelopes. A specific Spring project brief is not listed.",
+    "fit": "A fit for real estate, construction technology and operations. Meets Friday mornings.",
+    "access": "Standard",
+    "urls": [
+      "https://student.mit.edu/catalog/m4a.html#4.123"
+    ],
+    "key": "SPRING:MIT:4.123",
+    "variants": [],
+    "checked": "2026-12-17"
+  },
   {
     "id": "21A.859",
     "category": "Anthropology & Society",
@@ -487,7 +733,10 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:MAD.298",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "also": [
+      "2.98"
+    ]
   },
   {
     "id": "4.033",
@@ -597,7 +846,10 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:4.360",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "also": [
+      "MAD.803"
+    ]
   },
   {
     "id": "MAS.664",
@@ -664,7 +916,12 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:MAS.600",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "former": "Human 2.0",
+    "keywords": [
+      "human augmentation",
+      "cyborgs"
+    ]
   },
   {
     "id": "MAS.885",
@@ -687,7 +944,13 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:MAS.885",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "keywords": [
+      "how to grow everything",
+      "how to grow anything",
+      "how to grow almost everything",
+      "HTGAA"
+    ]
   },
   {
     "id": "MAS.837",
@@ -709,7 +972,12 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:MAS.837",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "keywords": [
+      "electronic music interface",
+      "music interfaces",
+      "electronic musical instruments"
+    ]
   },
   {
     "id": "MAS.865",
@@ -753,7 +1021,14 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:16.859",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "also": [
+      "MAS.859"
+    ],
+    "keywords": [
+      "Media Arts and Sciences",
+      "Media Lab"
+    ]
   },
   {
     "id": "16.891",
@@ -797,7 +1072,10 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:EC.789",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "also": [
+      "MAD.789"
+    ]
   },
   {
     "id": "EC.791",
@@ -819,7 +1097,10 @@ window.ICONIC_COURSES=[
     ],
     "key": "SPRING:MIT:EC.791",
     "variants": [],
-    "checked": "2026-12-08"
+    "checked": "2026-12-08",
+    "also": [
+      "MAD.791"
+    ]
   },
   {
     "id": "16.460",
@@ -902,5 +1183,40 @@ window.ICONIC_COURSES=[
       }
     ],
     "checked": "2026-12-08"
+  }
+];
+
+window.ICONIC_PENDING=[
+  {
+    "title": "How to AI (Almost) Anything",
+    "category": "Media Lab & Frontier Tech",
+    "history": "The 2025 class used MAS.S60. MIT lists a special subject under that number but has not confirmed this title for Spring 2027.",
+    "url": "https://www.media.mit.edu/posts/spring-2025-media-arts-and-sciences-course-list/",
+    "keywords": [
+      "how to AI anything",
+      "MAS.S60"
+    ]
+  },
+  {
+    "title": "Recreating the Past",
+    "category": "Media & Storytelling",
+    "history": "Explore computational art by rebuilding earlier works. The course has used several subject numbers. A Spring 2027 edition has not been confirmed.",
+    "url": "https://rtp.media.mit.edu/",
+    "keywords": [
+      "Zach Lieberman",
+      "MAS.S63",
+      "MAS.S69"
+    ]
+  },
+  {
+    "title": "Space Architecture",
+    "category": "Space & Robotics",
+    "history": "Earlier studios explored designing habitats for life in space. MIT has not confirmed that topic for Spring 2027 under MAS.S66, 4.154 or 16.S898.",
+    "url": "https://www.media.mit.edu/courses/mas-s66/",
+    "keywords": [
+      "MAS.S66",
+      "4.154",
+      "16.S898"
+    ]
   }
 ];
