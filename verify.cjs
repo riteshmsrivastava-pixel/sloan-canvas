@@ -12,6 +12,17 @@ test('thesis spans multiple terms, with a 24-unit total cap',()=>{const t=Y.calc
 test('H3 and H4 do not conflict; full-term courses overlap both',()=>{const m=[['M',600,690]],courses=[c('A',6,'SPRING',{half:'H3',m}),c('B',6,'SPRING',{half:'H4',m}),c('C',9,'SPRING',{half:'F',m}),c('D',9,'FALL',{half:'F',m})];assert.equal(Y.conflicts(courses).length,2);assert.equal(Y.conflicts(courses,'H3').length,1);});
 test('earned 171 alone is insufficient without required core',()=>{const t=Y.calculate([c('X',171,'FALL',{outcome:'completed'})]);assert.equal(t.unitTargetMet,false);});
 test('all 294 source sections load without credit-bearing components',()=>{const ctx={window:{}};vm.runInNewContext(fs.readFileSync(require.resolve('./spring-data.js'),'utf8'),ctx);const cs=ctx.window.SPRING_COURSES;assert.equal(cs.length,294);assert.equal(new Set(cs.map(c=>c.key)).size,294);assert.equal(cs.filter(c=>c.component&&c.units>0).length,0);assert.ok(cs.some(c=>c.id==='15.871'&&c.sec==='C'));});
+test('GO-Lab has 15 Spring units and dated, nonweekly meetings',()=>{
+ const ctx=appContext(),run=s=>vm.runInContext(s,ctx);
+ assert.equal(run('SPRING_IDX["SPRING:15.708·000"].units'),15);
+ assert.equal(run('SPRING_IDX["SPRING:15.708·000"].m.length'),0);
+ assert.match(run('SPRING_IDX["SPRING:15.708·000"].sched'),/Jan 22.*Feb 5.*Feb 19.*Apr 2.*Apr 23.*Mar 14–20/);
+ assert.match(run('SPRING_IDX["SPRING:15.708·000"].programNote'),/Sloan Fellows.*pilot/);
+ const before=run('degreeTotals().byTerm.SPRING.planned');
+ run('state.plan.push("SPRING:15.708·000")');
+ assert.equal(run('degreeTotals().byTerm.SPRING.planned'),before+15);
+ assert.match(run('springCalendarHTML([SPRING_IDX["SPRING:15.708·000"]],new Set())'),/These sessions do not repeat every Friday/);
+});
 function appContext(){
   const html=fs.readFileSync(__dirname+'/index.html','utf8');
   const main=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('const COURSES='));
