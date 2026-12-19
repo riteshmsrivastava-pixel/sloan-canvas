@@ -19,7 +19,7 @@ function iconicMatches(courses=window.ICONIC_COURSES){
   return courses.filter(p=>{
     if(iconicFilter.category&&p.category!==iconicFilter.category)return false;
     if(iconicFilter.access&&p.access!==iconicFilter.access)return false;
-    const text=[p.id,p.title,p.former,p.category,p.department,p.faculty,p.details,p.fit,...(p.also||[]),...(p.keywords||[]),...(p.variants||[]).map(v=>v.id)];
+    const text=[p.id,p.title,p.former,p.category,p.department,p.faculty,p.details,p.fit,p.time,...(p.also||[]),...(p.keywords||[]),...(p.variants||[]).map(v=>v.id)];
     return !q||iconicText(text.join(' ')).includes(q);
   });
 }
@@ -33,9 +33,16 @@ function iconicAdd(id){
   else externalSelected(c.key);
 }
 function initIconic(){
- const categories=[...new Set(window.ICONIC_COURSES.map(p=>p.category))];
- const access=[...new Set(window.ICONIC_COURSES.map(p=>p.access))];
- document.getElementById('view-iconic').innerHTML=`<div class="panel year-panel iconic-panel"><div class="ph"><div><div class="year-kicker">Spring 2027 · graduate electives across MIT</div><h1>Cool &amp; Iconic</h1></div><button class="btn" onclick="setTab('spring')">View my Spring plan →</button></div><p class="iconic-intro">Explore ${window.ICONIC_COURSES.length} graduate electives across design, music, media, space and more.</p><div class="year-note">Add a course to plan your units and calendar. Registration is separate: prerequisites, seat limits, applications and instructor approval still apply. Confirm degree credit with your SFMBA advisor.</div><div class="spring-filters"><label class="year-field search">Search courses<input id="iconic-search" type="search" placeholder="Try Human 2.0, design, DJ or MAS.859" oninput="iconicFilter.q=this.value;renderIconic()"></label><label class="year-field">Category<select id="iconic-category" onchange="iconicFilter.category=this.value;renderIconic()"><option value="">All categories</option>${categories.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><label class="year-field">Registration / preparation<select id="iconic-access" onchange="iconicFilter.access=this.value;renderIconic()"><option value="">All options</option>${access.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label></div><details id="iconic-pending" class="iconic-pending"><summary id="iconic-pending-label"></summary><div id="iconic-topics"></div></details><div class="ph"><h2>Spring electives</h2><span id="iconic-count" class="count" aria-live="polite"></span></div><div id="iconic-list" class="iconic-grid"></div><p class="year-source">Updated Dec 17, 2026. “Likely appeal” and SFMBA fit are editorial guidance, not student reviews.</p></div>`;
+ const categories=[...new Set([...window.ICONIC_COURSES,...window.ICONIC_SEMINARS].map(p=>p.category))];
+ const access=[...new Set([...window.ICONIC_COURSES,...window.ICONIC_SEMINARS].map(p=>p.access))];
+ document.getElementById('view-iconic').innerHTML=`<div class="panel year-panel iconic-panel"><div class="ph"><div><div class="year-kicker">Spring 2027 · MIT courses and seminars</div><h1>Cool &amp; Iconic</h1></div><button class="btn" onclick="setTab('spring')">View my Spring plan →</button></div><p class="iconic-intro">Explore ${window.ICONIC_COURSES.length} graduate electives plus ${window.ICONIC_SEMINARS.length} exploratory ESG seminars across design, music, food, science and more.</p><div class="year-note">Add a graduate course to plan your units and calendar. Registration is separate: prerequisites, seat limits, applications and instructor approval still apply. Confirm degree credit with your SFMBA advisor.</div><div class="spring-filters"><label class="year-field search">Search courses<input id="iconic-search" type="search" placeholder="Try Kitchen Chemistry, Human 2.0 or DJ" oninput="iconicFilter.q=this.value;renderIconic()"></label><label class="year-field">Category<select id="iconic-category" onchange="iconicFilter.category=this.value;renderIconic()"><option value="">All categories</option>${categories.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><label class="year-field">Registration / preparation<select id="iconic-access" onchange="iconicFilter.access=this.value;renderIconic()"><option value="">All options</option>${access.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label></div><div id="iconic-seminars-section"><div class="ph"><h2>Explore ESG seminars</h2><span id="iconic-seminar-count" class="count" aria-live="polite"></span></div><p class="year-note">These are undergraduate P/D/F seminars open to MIT students. Their listed units do not enter your SFMBA graduation total here. Check graduate enrollment and degree credit with ESG and your advisor.</p><div id="iconic-seminars" class="iconic-grid"></div></div><details id="iconic-pending" class="iconic-pending"><summary id="iconic-pending-label"></summary><div id="iconic-topics"></div></details><div class="ph"><h2>Graduate Spring electives</h2><span id="iconic-count" class="count" aria-live="polite"></span></div><div id="iconic-list" class="iconic-grid"></div><p class="year-source">Updated Dec 18, 2026. “Likely appeal” and SFMBA fit are editorial guidance, not student reviews.</p></div>`;
+}
+function renderIconicSeminars(){
+ const profiles=iconicMatches(window.ICONIC_SEMINARS);
+ const section=document.getElementById('iconic-seminars-section');
+ section.hidden=!profiles.length;
+ document.getElementById('iconic-seminar-count').textContent=profiles.length+(profiles.length===1?' seminar':' seminars');
+ document.getElementById('iconic-seminars').innerHTML=profiles.map(p=>`<article class="spring-course iconic-card"><div class="spring-top"><span class="year-kicker">${esc(p.category)}</span><span class="year-pill">Undergraduate · P/D/F</span></div><div class="code">${esc(p.id)}</div><h3>${esc(p.title)}</h3><div class="meta"><span class="year-pill amber">${p.units==='To confirm'?'Units to confirm':esc(p.units)+' units'}</span><span class="year-pill">${esc(p.time)}</span></div><p>${esc(p.details)}</p><div class="fac">${esc(p.faculty)}</div><div class="year-note">${esc(p.registration)}</div><a href="${attr(p.url)}" target="_blank" rel="noopener">ESG subject offerings ↗</a></article>`).join('');
 }
 function renderIconicTopics(){
  const box=document.getElementById('iconic-pending');
@@ -52,6 +59,7 @@ function renderIconicTopics(){
 function renderIconic(){
  const el=document.getElementById('iconic-list');if(!el)return;
  const opened=new Set([...el.querySelectorAll('details[open]')].map(x=>x.dataset.course));
+ renderIconicSeminars();
  renderIconicTopics();
  const profiles=iconicMatches();document.getElementById('iconic-count').textContent=profiles.length+(profiles.length===1?' course profile':' course profiles');
  el.innerHTML=profiles.map(p=>{

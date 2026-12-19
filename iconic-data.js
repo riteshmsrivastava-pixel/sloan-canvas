@@ -1210,6 +1210,19 @@ window.ICONIC_COURSES=[
   }
 ];
 
+// ESG seminars are undergraduate P/D/F offerings. Keep them discoverable without
+// implying their units satisfy the Sloan Fellows graduate degree requirement.
+window.ICONIC_SEMINARS=[
+  {id:'ES.011',title:'Kitchen Chemistry',category:'Food & Science',units:'6',time:'Tuesday, 3–5 pm',faculty:'Patti Christie and Naomi Lane',details:'Cook, bake and ferment to explore the chemistry behind flavor and texture. Hands-on experiments make this a delicious way to learn science.',registration:'Instructor consent; confirm a graduate student seat with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'},
+  {id:'ES.S10',title:'Many Interesting Things',category:'Ideas & Technology',units:'3',time:'7–9 pm; day to confirm (poster: Monday, ESG listing: Thursday)',faculty:'Christian Cardozo',details:'A tour of surprising MIT ideas, from computing and communication to Python and AI. Designed as a low-pressure way to explore unfamiliar fields.',registration:'Confirm the meeting day and graduate student access with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'},
+  {id:'ES.S11',title:'Unfathomable',category:'Ocean & Science',units:'6',time:'Thursday, 3–5 pm',faculty:'Alexandra Leslie',details:'Explore the ocean through its physics, chemistry and biology. Questions and demonstrations open up a world most of us rarely get to study.',registration:'Confirm the Spring topic and graduate student access with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'},
+  {id:'ES.S41',title:'Self and Souls',category:'Mind & Philosophy',units:'6',time:'Thursday, 7–9 pm',faculty:'Lee Perlman',details:'Discuss identity, consciousness and what makes a person the same person over time. Readings and exercises connect philosophy to lived experience.',registration:'Confirm the Spring topic and graduate student access with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'},
+  {id:'ES.S60',title:'AI & I: Are We Replaceable?',category:'AI & Society',units:'3',time:'Alternate Wednesdays, 3–5 pm',faculty:'Paola Rebusco',details:'Ask what human agency, meaning and value look like as AI advances. A discussion-led seminar on the human side of technological change.',registration:'Confirm the Spring topic and graduate student access with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'},
+  {id:'ES.S71',title:'Composing the Cosmos',category:'Music & Space',units:'6',time:'Friday, 3–5 pm',faculty:'Brian Urra',details:'Turn ideas from science and space into music and visual work. Make a creative project, with no formal music training required.',registration:'Confirm the Spring topic and graduate student access with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'},
+  {id:'ES.S92',title:'Emotional Intelligence for Teams',category:'Leadership & Society',units:'To confirm',time:'Monday, 7–8:30 pm',faculty:'Jane Abbott',details:'Practice listening, trust, conflict resolution and collaboration. The seminar is held inside a correctional facility with a small mixed cohort.',registration:'Limited seats and facility access; confirm eligibility, units and enrollment process with ESG.',url:'https://esg.mit.edu/learn-at-esg/subject-offerings/'}
+];
+window.ICONIC_SEMINARS.forEach(p=>p.access='P/D/F seminar');
+
 window.ICONIC_PENDING=[
   {
     "title": "How to AI (Almost) Anything",

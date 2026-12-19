@@ -47,6 +47,18 @@ test('curated graduate profiles resolve to Spring courses, preserve plans and re
  assert.equal(vm.runInContext('iconicFilter.q="DJ";iconicMatches()[0].id',ctx),'CMS.803');
  assert.equal(vm.runInContext('iconicFilter.q="";iconicFilter.access="Audition";iconicMatches()[0].id',ctx),'21M.517');
 });
+test('ESG discoveries stay separate from graduate credit and preserve schedule uncertainty',()=>{
+ const ctx=appContext(),run=s=>vm.runInContext(s,ctx);
+ assert.equal(ctx.ICONIC_SEMINARS.length,7);
+ assert.ok(ctx.ICONIC_SEMINARS.every(p=>['id','title','units','time','details','registration'].every(k=>p[k])));
+ assert.equal(run('iconicFilter.q="Kitchen Chemistry";iconicMatches(ICONIC_SEMINARS)[0].id'),'ES.011');
+ assert.equal(run('iconicFilter.q="";iconicFilter.access="P/D/F seminar";iconicMatches(ICONIC_SEMINARS).length'),7);
+ const before=run('degreeTotals().projected');
+ run('iconicAdd("ES.011")');
+ assert.equal(run('degreeTotals().projected'),before);
+ assert.equal(run('ICONIC_SEMINARS.find(p=>p.id==="ES.S92").units'),'To confirm');
+ assert.match(run('ICONIC_SEMINARS.find(p=>p.id==="ES.S10").time'),/day to confirm/);
+});
 test('curated aliases use existing Spring registrations, and pending titles cannot add a plan entry',()=>{
  const ctx=appContext(),run=s=>vm.runInContext(s,ctx);
  run('save=()=>{};render=()=>{};pushIf=()=>{}');
